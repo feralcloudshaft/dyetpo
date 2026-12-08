@@ -1,0 +1,5 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - python=3.12
+  - bioconda::gtdbtk==2.6.1

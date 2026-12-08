@@ -1,0 +1,4 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - metabat2=2.18_23_gc869c52

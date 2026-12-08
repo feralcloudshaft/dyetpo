@@ -1,0 +1,140 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+samples: config/samples.tsv
+results_dir: results
+
+# partitions for different loads of slurm jobs.
+partitions:
+  light: x86_64_2cpu
+  cpu: x86_64_4cpu
+  assembly: x86_64_8cpu
+  gpu: x86_64_gpu800
+# Account passed to sbatch when set; empty lets the executor plugin infer one.
+slurm_account: ""
+
+software:
+  # The GPU driver must support the installed CUDA 12.1 wheels (tested: 535.129.03 / CUDA 12.2).
+  # CONDA_OVERRIDE_CUDA cuda version, set as empty string for auto detect.
+  conda_cuda_override: ""
+
+# replace each environment configuration below with name or path.
+environments:
+  fastp: workflow/envs/fastp.yaml
+  spades: workflow/envs/spades.yaml
+  megahit: workflow/envs/megahit.yaml
+  binette: workflow/envs/binette.yaml
+  refinem: workflow/envs/refinem.yaml
+  minibwa: workflow/envs/minibwa.yaml
+  comebin: workflow/envs/comebin.yaml
+  semibin2: workflow/envs/semibin2.yaml
+  metacat: workflow/envs/metacat.yaml
+  metabat2: workflow/envs/metabat2.yaml
+  maxbin2: workflow/envs/maxbin2.yaml
+  gtdbtk: workflow/envs/gtdbtk.yaml
+  pyrodigal: workflow/envs/pyrodigal.yaml
+  bakta: workflow/envs/bakta.yaml
+  coverm: workflow/envs/coverm.yaml
+  checkm: workflow/envs/checkm.yaml
+  checkm2: workflow/envs/checkm2.yaml
+  drep: workflow/envs/drep.yaml
+
+resources:
+  environment_ready: {threads: 1, partition: light, runtime: 4320}
+  prepare_database: {threads: 4, partition: cpu, runtime: 4320}
+  read_qc:      {threads: 16,  partition: cpu,      runtime: 4320}
+  assembly:     {threads: 32, partition: assembly, runtime: 4320}
+  index:        {threads: 32,  partition: cpu,      runtime: 4320}
+  mapping:      {threads: 16, partition: cpu,      runtime: 4320}
+  sort_bam:     {threads: 32,  partition: cpu,      runtime: 4320}
+  comebin:      {threads: 16,  partition: gpu,      runtime: 4320, gpus: 1}
+  semibin2:     {threads: 16,  partition: gpu,      runtime: 4320, gpus: 1}
+  metacat:      {threads: 16, partition: gpu,      runtime: 4320, gpus: 1}
+  binning_depth: {threads: 4, partition: cpu,      runtime: 4320}
+  metabat2:     {threads: 16, partition: cpu,      runtime: 4320}
+  maxbin2:      {threads: 16, partition: cpu,      runtime: 4320}
+  refinement:   {threads: 32, partition: cpu,      runtime: 4320}
+  refinem_stats: {threads: 16,  partition: cpu,      runtime: 4320}
+  refinem_outliers: {threads: 1, partition: light,  runtime: 4320}
+  refinem_filter: {threads: 1, partition: light,    runtime: 4320}
+  mags_qc:      {threads: 32, partition: light,    runtime: 4320}
+  prepare_mags: {threads: 1,  partition: light,    runtime: 4320}
+  gtdbtk:       {threads: 32, partition: cpu,      runtime: 4320}
+  genes:        {threads: 8,  partition: light,    runtime: 4320}
+  bakta:        {threads: 16, partition: cpu,      runtime: 4320}
+  coverm_contig: {threads: 8, partition: light,    runtime: 4320}
+  coverm_genome: {threads: 8, partition: light,    runtime: 4320}
+  checkm:       {threads: 32, partition: light,    runtime: 4320}
+  checkm2:      {threads: 32, partition: light,    runtime: 4320}
+  drep:         {threads: 32, partition: cpu,      runtime: 4320}
+  drep_cross:   {threads: 32, partition: cpu,      runtime: 4320}
+
+analysis:
+  gtdbtk: true
+  genes: true
+  bakta: false
+  checkm: true
+  checkm2: true
+
+# CoverM modes; each mode is an independent branch.
+abundance:
+  contig: true
+  genome: true
+
+qc:
+  # false skips fastp and uses the reads listed in samples.tsv directly.
+  enabled: true
+  qualified_quality_phred: 20
+  length_required: 50
+
+assembly:
+  tool: spades
+  memory_gb: 1500
+  kmers: "21,33,55,77,99,127"
+  min_contig_len: 1000
+  megahit_preset: ""
+  megahit_memory_gb: 0.9
+
+refinement:
+  # false skips Binette and RefineM; binning.tools must then select one binner.
+  enabled: true
+  # CheckM2 threshold
+  completeness: 50
+  contamination: 10
+  # Binette parameter
+  contamination_weight: 5.0
+  min_length: 200000
+  max_length: 10000000
+
+refinem:
+  enabled: true
+  gc_percentile: 98
+  td_percentile: 98
+  coverage_percent_error: 50
+  coverage_correlation: -2
+  report_type: any
+  min_alignment_fraction: 0.98
+  max_edit_distance_fraction: 0.02
+
+# Final MAG quality filter after RefineM contig removal (CheckM2 thresholds).
+mags:
+  completeness: 50
+  contamination: 10
+
+binning:
+  tools: [comebin, semibin2, metacat, metabat2, maxbin2]
+  metabat2_min_contig_len: 1500
+  maxbin2_min_contig_length: 1000
+
+drep:
+  sample: false
+  cross_sample: false
+  ani: 0.95
+  coverage: 0.1
+  completeness: 50
+  contamination: 10
+  min_length: 50000
+
+gtdbtk:
+  pplacer_threads: 16
+
+bakta:
+  meta: false

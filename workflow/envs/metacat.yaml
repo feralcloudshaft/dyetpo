@@ -1,0 +1,14 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  # MetaCAT's official 1.0.6 wheel and CuPy (cupy-cuda12x[ctk]) are installed
+  # by the same-stem hook instead of Conda.
+  # Linux x86_64; the GPU driver must support the installed CUDA 12.x runtime.
+  - python=3.12
+  - pip
+  - numpy
+  - scipy>=1.11
+  - matplotlib-base>=3.10
+  - scikit-learn
+  - threadpoolctl
+  - statsmodels

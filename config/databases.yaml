@@ -1,0 +1,29 @@
+# Set "mode" to "existing" to use an existing database.
+# path must point to the database root directory containing the actual data files.
+# Bakta downloads use "url" (db-light.tar.xz or db.tar.xz) and "type".
+databases:
+  gtdbtk:
+    mode: download
+    path: data/databases/gtdbtk/r226
+    version: r226
+    url: https://data.ace.uq.edu.au/public/gtdb/data/releases/release226/226.0/auxillary_files/gtdbtk_package/full_package/gtdbtk_r226_data.tar.gz
+
+  checkm:
+    mode: download
+    path: data/databases/checkm/2015_01_16
+    version: "2015_01_16"
+    url: https://zenodo.org/records/7401545/files/checkm_data_2015_01_16.tar.gz
+
+  checkm2:
+    mode: download
+    path: data/databases/checkm2/v3
+    version: "3"
+    url: https://zenodo.org/records/14897628/files/checkm2_database.tar.gz
+
+  bakta:
+    mode: download
+    path: data/databases/bakta/v6.0/db-light
+    version: "6.0"
+    type: light
+    # For the full database use type: full, path .../db and url .../db.tar.xz.
+    url: https://zenodo.org/record/14916843/files/db-light.tar.xz

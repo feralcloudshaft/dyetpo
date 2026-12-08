@@ -1,0 +1,5 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - minibwa=0.7
+  - samtools=1.24

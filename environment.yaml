@@ -1,0 +1,12 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+name: metagenomic-workflow
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - snakemake-minimal>=9,<10
+  - snakemake-executor-plugin-slurm>=2,<3
+  - pygments
+  - conda
+  - pyyaml
